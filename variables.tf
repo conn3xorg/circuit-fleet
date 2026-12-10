@@ -40,19 +40,19 @@ variable "ssh_become" {
 
 variable "fleet_version" {
   type        = string
-  default     = "4.94.0"
+  default     = "4.94.1"
   nullable    = false
-  description = "Fleet release to install, such as \"4.94.0\". Raising it stops Fleet, runs its database migrations and starts the new release. Change fleet_sha256 with it."
+  description = "Fleet release to install, such as \"4.94.1\". Raising it stops Fleet, runs its database migrations and starts the new release. Change fleet_sha256 with it."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.fleet_version))
-    error_message = "fleet_version must be a full release, such as \"4.94.0\"."
+    error_message = "fleet_version must be a full release, such as \"4.94.1\"."
   }
 }
 
 variable "fleet_sha256" {
   type        = string
-  default     = "c5a5e43b0ae7f9bafd60e9fed304d52a40e541db259cb02adae1d329ea21fd0e"
+  default     = "16800cdce7a7dd78539f264657bc175558cb741a260ef30dabd832b8da0a837a"
   nullable    = false
   description = "SHA-256 of fleet_v<version>_linux.tar.gz, from the release's checksums.txt."
 
