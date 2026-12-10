@@ -9,7 +9,7 @@ u=https://localhost:8080
 ca="--cacert /etc/fleet/fleet.crt"
 systemctl is-active fleet osqueryd
 # stdin is this script, so the two binaries below mustn't read it.
-/opt/fleet/fleet_v4.94.0_linux/fleet version </dev/null | grep -qx 'fleet version 4.94.0'
+/opt/fleet/fleet_v4.94.1_linux/fleet version </dev/null | grep -qx 'fleet version 4.94.1'
 
 code=$(curl -s $ca -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' $u/api/osquery/enroll \
   -d '{"enroll_secret": "wrong", "host_identifier": "nope"}')

@@ -183,8 +183,8 @@ Fleet sends anonymous [usage statistics](https://fleetdm.com/docs/using-fleet/us
 | `ssh_private_key_file` | string | `null` | Path to a private key. When null, Conn3x uses the SSH agent. |
 | `ssh_known_hosts_file` | string | `null` | known_hosts file to check host keys against. When null, `~/.ssh/known_hosts`. |
 | `ssh_become` | bool | `false` | Run commands as root through sudo. Set it when `ssh_user` isn't root. |
-| `fleet_version` | string | `"4.94.0"` | Fleet release to install. Raising it stops Fleet, migrates the database and starts the new release. Change `fleet_sha256` with it. |
-| `fleet_sha256` | string | The 4.94.0 checksum | SHA-256 of `fleet_v<version>_linux.tar.gz`, from the release's `checksums.txt`. |
+| `fleet_version` | string | `"4.94.1"` | Fleet release to install. Raising it stops Fleet, migrates the database and starts the new release. Change `fleet_sha256` with it. |
+| `fleet_sha256` | string | The 4.94.1 checksum | SHA-256 of `fleet_v<version>_linux.tar.gz`, from the release's `checksums.txt`. |
 | `listen_address` | string | `"127.0.0.1"` | Address Fleet listens on. Other hosts can't enroll until you change it, and you should finish setup first. |
 | `port` | number | `8080` | TCP port Fleet listens on. |
 | `server_name` | string | `"localhost"` | Name or IP address osquery and browsers use to reach Fleet, which goes in the self-signed certificate. |
@@ -218,7 +218,7 @@ Requires Conn3x v0.38.0 or later and systemd on each host, amd64 only, since Fle
 
 ## Tested on
 
-Ubuntu 24.04, Debian 13 and Rocky Linux 10, with Fleet 4.94.0, MySQL 8.4 from circuit-mysql, Valkey from circuit-valkey and osquery 5.24.0 from circuit-osquery, all on one host. CI applies [examples/local](examples/local) to each on amd64 and checks that the plan after it has no changes. It then completes Fleet's setup through its API, sets the enroll secret, enrolls the host with osquery, plans again, and checks these: the tier is free, setup is closed, a wrong enroll secret gets a 401, the host is listed and online, and it answers a live query. It also checks that no secret reached the state file. Then it restarts the container and runs the same checks again, with the plan still empty. On a fresh container it also installs Fleet 4.93.2 and finishes its setup, then applies the circuit's own pin over it, and checks the second plan is empty and the same checks pass on 4.94.0. The same ran by hand in containers on an amd64 machine.
+Ubuntu 24.04, Debian 13 and Rocky Linux 10, with Fleet 4.94.1, MySQL 8.4 from circuit-mysql, Valkey from circuit-valkey and osquery 5.24.0 from circuit-osquery, all on one host. CI applies [examples/local](examples/local) to each on amd64 and checks that the plan after it has no changes. It then completes Fleet's setup through its API, sets the enroll secret, enrolls the host with osquery, plans again, and checks these: the tier is free, setup is closed, a wrong enroll secret gets a 401, the host is listed and online, and it answers a live query. It also checks that no secret reached the state file. Then it restarts the container and runs the same checks again, with the plan still empty. On a fresh container it also installs Fleet 4.93.2 and finishes its setup, then applies the circuit's own pin over it, and checks the second plan is empty and the same checks pass on 4.94.1. The same ran by hand in containers on an amd64 machine, with 4.94.0.
 
 The same checks passed on Ubuntu 24.04 and Rocky Linux 10 droplets, the Rocky one with SELinux enforcing and no denials logged, and again after rebooting each, when the plan also had no changes.
 
