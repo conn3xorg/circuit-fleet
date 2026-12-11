@@ -34,10 +34,10 @@ data "conn3x_host" "facts" {
 
 locals {
   # A host object's os stands in for the facts of a host created in the
-  # same plan, which can't be read until it exists.
-  os = { for name, h in var.hosts : name => try(h.os, data.conn3x_host.facts[name].os_id) }
-
-  apt_hosts = { for name, h in var.hosts : name => h if contains(["debian", "ubuntu"], local.os[name]) }
+  # same plan, which can't be read until it exists. Otherwise os_family,
+  # not os_id, picks the branch, so a Debian derivative such as Linux
+  # Mint takes Debian's.
+  apt_hosts = { for name, h in var.hosts : name => h if try(contains(["debian", "ubuntu"], h.os), data.conn3x_host.facts[name].os_family == "debian") }
 
   dir       = "/opt/fleet"
   binary    = "${local.dir}/fleet_v${var.fleet_version}_linux/fleet"
